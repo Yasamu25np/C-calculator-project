@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+    char operator;
+    double angka1, angka2, hasil;
+
+    // Meminta pengguna untuk memilih operator
+    printf("Pilih operator (+, -, *, /): ");
+    scanf(" %c", &operator);
+
+    // Meminta pengguna untuk memasukkan dua angka
+    printf("Masukkan dua angka: ");
+    scanf("%lf %lf", &angka1, &angka2);
+
+    // Menggunakan switch-case untuk melakukan operasi
+    switch(operator) {
+        case '+':
+            hasil = angka1 + angka2;
+            printf("Hasil: %.2lf\n", hasil);
+            break;
+        case '-':
+            hasil = angka1 - angka2;
+            printf("Hasil: %.2lf\n", hasil);
+            break;
+        case '*':
+            hasil = angka1 * angka2;
+            printf("Hasil: %.2lf\n", hasil);
+            break;
+        case '/':
+            // Memeriksa pembagian dengan nol
+            if (angka2 != 0) {
+                hasil = angka1 / angka2;
+                printf("Hasil: %.2lf\n", hasil);
+            } else {
+                printf("Error! Pembagian dengan nol tidak diizinkan.\n");
+            }
+            break;
+        default:
+            printf("Error! Operator tidak valid.\n");
+    }
+
+    return 0;
+}
